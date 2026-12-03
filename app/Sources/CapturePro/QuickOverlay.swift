@@ -156,17 +156,17 @@ final class QuickOverlay: NSObject {
         let name = "Vidéo \(Fmt.stamp()).mp4"
         let tmp = FileManager.default.temporaryDirectory
             .appendingPathComponent("capture-pro-export-\(UUID().uuidString)", isDirectory: true)
-        Toast.show("Export de la vidéo…", seconds: 60)
         Task { @MainActor in
-            defer { self.exporting = false }
+            let bar = ExportProgressPanel()
+            defer { self.exporting = false; bar.close() }
             do {
                 try FileManager.default.createDirectory(at: tmp, withIntermediateDirectories: true)
                 let rendered = tmp.appendingPathComponent(name)
                 let c = Composer(project: proj)
                 try await c.build()
-                try await c.export(to: rendered) { _ in }
+                try await c.export(to: rendered) { p in DispatchQueue.main.async { bar.update(p) } }
+                bar.close()
                 playSound("Glass")
-                Toast.hide()
                 guard let dest = Self.askDestination(defaultName: name) else {
                     // destination refusée : le rendu est jeté, l'aperçu reste disponible
                     try? FileManager.default.removeItem(at: tmp)
