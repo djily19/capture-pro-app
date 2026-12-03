@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --bg:#14141b; --fg:#f2f2f7; --muted:#9a9aab; --card:#1e1e29; --accent:#7c5cff; --red:#ff4d4f; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fff; --fg:#1b1b22; --muted:#6b6b7b; --card:#f2f2f7; } }
+  * { box-sizing: border-box; }
+  body { width: 300px; margin: 0; padding: 14px; background: var(--bg); color: var(--fg); font: 13px -apple-system, system-ui, sans-serif; }
+  h1 { font-size: 14px; margin: 0 0 10px; display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; background: var(--red); }
+  .dot.ok { background:#34c759; }
+  button { width:100%; padding:9px 10px; margin:0 0 8px; border:0; border-radius:8px; background:var(--card); color:var(--fg); font:inherit; text-align:left; cursor:pointer; }
+  button:hover { filter: brightness(1.15); }
+  button.primary { background: var(--accent); color:#fff; }
+  button.stop { background: var(--red); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  label { display:flex; align-items:center; gap:8px; margin:4px 2px; color:var(--muted); }
+  #msg { margin-top:6px; min-height:16px; color:var(--muted); font-size:12px; }
+  hr { border:0; border-top:1px solid var(--card); margin:10px 0; }
+</style>
+</head>
+<body>
+  <h1><span class="dot" id="dot"></span><span id="status">capture-pro</span></h1>
+  <div id="idle">
+    <button id="full">Capturer la page entière</button>
+    <button id="visible">Capturer la zone visible</button>
+    <hr>
+    <label><input type="checkbox" id="mic" checked> Micro</label>
+    <label><input type="checkbox" id="cam"> Caméra (avatar)</label>
+    <button id="rec" class="primary">Enregistrer cet onglet</button>
+  </div>
+  <div id="recording" hidden>
+    <button id="stop" class="stop">Arrêter et envoyer à capture-pro</button>
+  </div>
+  <div id="msg"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
