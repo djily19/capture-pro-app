@@ -53,9 +53,9 @@ final class ExportProgressPanel {
         panel.isMovableByWindowBackground = true
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         panel.contentView = host
-        // en haut au centre ; plusieurs exports simultanés s'empilent vers le bas
+        // en bas au centre ; plusieurs exports simultanés s'empilent vers le haut
         if let screen = NSScreen.main?.visibleFrame {
-            let y = screen.maxY - 24 - size.height - CGFloat(Self.open.count) * (size.height + 10)
+            let y = screen.minY + 24 + CGFloat(Self.open.count) * (size.height + 10)
             panel.setFrameOrigin(NSPoint(x: screen.midX - size.width / 2, y: y))
         }
         Self.open.append(self)
